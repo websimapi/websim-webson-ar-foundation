@@ -9,7 +9,14 @@
 
     <!-- A-Frame and AR.js Libraries -->
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "arjs": "https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -39,22 +46,12 @@
     >
         <!-- 
           AR Camera
-          - gps-camera: The core of location-based AR. It handles GPS data and device motion.
-            - simulateLatitude/simulateLongitude: Useful for testing on desktops or with poor GPS signal.
-            - alert: Shows an alert if the user needs to grant motion sensor access (common on iOS).
-          - rotation-reader: A component that reads the device's orientation.
+          - The gps-camera component is now added dynamically in main.js
+            after user interaction to ensure permissions can be requested.
         -->
-        <a-camera
-            gps-camera="
-                simulateLatitude: 35.6586;
-                simulateLongitude: 139.7454;
-                alert: true
-            "
-            rotation-reader
-        ></a-camera>
+        <a-camera rotation-reader></a-camera>
     </a-scene>
 
-    <script src="main.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
