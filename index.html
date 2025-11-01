@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Webson AR Foundation</title>
+    <meta name="description" content="Base template for Webson AR games.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+    <!-- A-Frame and AR.js Libraries -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <div id="loading-overlay">
+            <h1>Initializing AR Experience</h1>
+            <p id="loading-message">Please grant permissions to access your camera and location.</p>
+            <div class="spinner"></div>
+            <button id="start-button" style="display: none;">Tap to Start</button>
+        </div>
+    </div>
+
+    <!-- 
+      A-Frame Scene for Augmented Reality
+      - arjs: Core AR.js properties.
+        - sourceType: webcam; uses the device camera.
+        - videoTexture: true; ensures the camera feed is rendered as a background.
+        - debugUIEnabled: false; hides the default debug UI.
+      - vr-mode-ui: Enables the button to enter stereoscopic VR mode.
+      - renderer: Configured for performance and correct color output.
+     -->
+    <a-scene
+        arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
+        vr-mode-ui="enabled: true"
+        renderer="logarithmicDepthBuffer: true; colorManagement: true; antialias: true;"
+    >
+        <!-- 
+          AR Camera
+          - gps-camera: The core of location-based AR. It handles GPS data and device motion.
+            - simulateLatitude/simulateLongitude: Useful for testing on desktops or with poor GPS signal.
+            - alert: Shows an alert if the user needs to grant motion sensor access (common on iOS).
+          - rotation-reader: A component that reads the device's orientation.
+        -->
+        <a-camera
+            gps-camera="
+                simulateLatitude: 35.6586;
+                simulateLongitude: 139.7454;
+                alert: true
+            "
+            rotation-reader
+        ></a-camera>
+    </a-scene>
+
+    <script src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
