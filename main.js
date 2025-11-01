@@ -1,4 +1,5 @@
-import 'arjs';
+// No longer need to import arjs as it's loaded via a script tag.
+// import 'arjs';
 
 window.addEventListener('DOMContentLoaded', () => {
     const scene = document.querySelector('a-scene');
@@ -26,36 +27,40 @@ window.addEventListener('DOMContentLoaded', () => {
         // Show spinner and update message
         showLoadingMessage('Starting AR scene...', false, true);
         
-        // Dynamically add AR.js components after user interaction
-        scene.setAttribute('arjs', 'sourceType: webcam; videoTexture: true; debugUIEnabled: false;');
-        camera.setAttribute('gps-camera', 'simulateLatitude: 35.6586; simulateLongitude: 139.7454; alert: true');
+        // Add a tiny delay to ensure all A-Frame components are registered,
+        // especially after the scene 'loaded' event.
+        setTimeout(() => {
+            // Dynamically add AR.js components after user interaction
+            scene.setAttribute('arjs', 'sourceType: webcam; videoTexture: true; debugUIEnabled: false;');
+            camera.setAttribute('gps-camera', 'simulateLatitude: 35.6586; simulateLongitude: 139.7454; alert: true');
 
-        // --- AR.JS EVENT LISTENERS ---
-        // These are now set up *after* the components are added.
+            // --- AR.JS EVENT LISTENERS ---
+            // These are now set up *after* the components are added.
 
-        // Fired when the GPS camera system has successfully initialized.
-        camera.addEventListener('gps-camera-update-position', () => {
-            hideLoadingOverlay();
-        }, { once: true }); // Only need this once to hide the overlay
+            // Fired when the GPS camera system has successfully initialized.
+            camera.addEventListener('gps-camera-update-position', () => {
+                hideLoadingOverlay();
+            }, { once: true }); // Only need this once to hide the overlay
 
-        // Fired if there's an error getting the GPS position.
-        scene.addEventListener('arjs-gps-camera-error', (event) => {
-            let message = 'An unknown error occurred with location services.';
-            if (event.detail && event.detail.code) {
-                switch (event.detail.code) {
-                    case 1:
-                        message = 'Location access denied. Please enable location services in your browser settings.';
-                        break;
-                    case 2:
-                        message = 'Could not determine your location. Please ensure you have a clear view of the sky.';
-                        break;
-                    case 3:
-                        message = 'Location request timed out. Please try again.';
-                        break;
+            // Fired if there's an error getting the GPS position.
+            scene.addEventListener('arjs-gps-camera-error', (event) => {
+                let message = 'An unknown error occurred with location services.';
+                if (event.detail && event.detail.code) {
+                    switch (event.detail.code) {
+                        case 1:
+                            message = 'Location access denied. Please enable location services in your browser settings.';
+                            break;
+                        case 2:
+                            message = 'Could not determine your location. Please ensure you have a clear view of the sky.';
+                            break;
+                        case 3:
+                            message = 'Location request timed out. Please try again.';
+                            break;
+                    }
                 }
-            }
-            showLoadingMessage(message, false, false);
-        });
+                showLoadingMessage(message, false, false);
+            });
+        }, 100); // 100ms delay
     };
 
     const startARExperience = () => {
