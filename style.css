@@ -76,7 +76,7 @@ body {
     100% { transform: rotate(360deg); }
 }
 
-/* A-Frame Canvas Styles */
-.a-canvas {
-    z-index: 1 !important;
+/* Hide A-Frame scene until the body has the 'ar-mode-started' class */
+.ar-not-started a-scene {
+    display: none;
 }
