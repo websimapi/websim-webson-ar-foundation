@@ -38,13 +38,17 @@
         embedded
         vr-mode-ui="enabled: true"
         renderer="logarithmicDepthBuffer: true; colorManagement: true; antialias: true;"
+        arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false; enabled: false;"
     >
         <!-- 
           AR Camera
-          - The gps-camera component is now added dynamically in main.js
-            after user interaction to ensure permissions can be requested.
+          - The gps-camera component is now added declaratively but disabled.
+          - It will be enabled via code in main.js after user interaction.
         -->
-        <a-camera rotation-reader></a-camera>
+        <a-camera 
+            gps-camera="simulateLatitude: 35.6586; simulateLongitude: 139.7454; alert: true; enabled: false;"
+            rotation-reader
+        ></a-camera>
     </a-scene>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
