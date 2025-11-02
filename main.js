@@ -79,7 +79,7 @@ window.addEventListener('DOMContentLoaded', () => {
     startButton.addEventListener('click', startARExperience, { once: true });
 
     // Handle camera access errors, often from user denial.
-    window.addEventListener('camera-error', (e) => {
+    scene.addEventListener('camera-error', (e) => {
         showLoadingMessage('Camera access denied. Please enable camera access in your browser settings to use this application.', false, false);
     });
 });
